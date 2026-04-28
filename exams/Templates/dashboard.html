@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <a href="{% url 'fill_exam_form' %}">
+        <button>Fill Exam Form</button>
+    </a>
+
+    <br><br>
+
+    <!-- Logout uses a POST request for security -->
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</body>
+
+</html>
